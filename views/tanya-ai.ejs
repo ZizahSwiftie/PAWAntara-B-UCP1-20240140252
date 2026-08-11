@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main>
+    <section class="page-head">
+      <p class="eyebrow">Asisten Toko</p>
+      <h1>Tanya AI</h1>
+      <p class="hero-lede">Tanya soal jam buka, ongkir, pembayaran, atau stok — dijawab otomatis oleh sistem kami.</p>
+    </section>
+
+    <section class="section chat-section">
+      <div class="chat-window" id="chatWindow" role="log" aria-live="polite" aria-label="Riwayat percakapan">
+        <div class="chat-bubble bubble-ai">
+          <p>Halo! Saya asisten toko Ariesta. Coba tanya soal jam buka, ongkir, stok, atau cara bayar ya 🙂</p>
+        </div>
+      </div>
+
+      <form id="chatForm" class="chat-form" aria-label="Form tanya AI">
+        <label for="chatInput" class="sr-only">Tulis pertanyaan</label>
+        <input
+          type="text"
+          id="chatInput"
+          name="message"
+          placeholder="Contoh: Toko buka jam berapa?"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn btn-primary">Kirim</button>
+      </form>
+      <p id="chatError" class="form-error" role="alert" hidden>Pertanyaan tidak boleh kosong.</p>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

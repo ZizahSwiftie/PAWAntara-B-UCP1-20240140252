@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main>
+    <% if (!product) { %>
+      <section class="section not-found">
+        <p class="eyebrow">404</p>
+        <h1>Produk tidak ditemukan</h1>
+        <p class="hero-lede">Produk dengan ID tersebut tidak ada di catatan kami. Mungkin sudah dihapus atau ID-nya salah ketik.</p>
+        <a href="/produk" class="btn btn-primary">Kembali ke daftar produk</a>
+      </section>
+    <% } else { %>
+      <section class="section detail-wrap">
+        <a href="/produk" class="link-more back-link">← Kembali ke Produk</a>
+        <article class="detail-card">
+          <div class="tag-notch"></div>
+          <span class="product-category"><%= product.category %></span>
+          <h1><%= product.name %></h1>
+          <p class="detail-desc"><%= product.description %></p>
+          <dl class="detail-specs">
+            <div>
+              <dt>Harga</dt>
+              <dd class="mono-price">Rp<%= product.price.toLocaleString('id-ID') %> / <%= product.unit %></dd>
+            </div>
+            <div>
+              <dt>Stok tersedia</dt>
+              <dd><%= product.stock %> <%= product.unit %></dd>
+            </div>
+            <div>
+              <dt>ID Produk</dt>
+              <dd>#<%= product.id %></dd>
+            </div>
+          </dl>
+          <p class="detail-note">Mau pesan atau tanya ketersediaan? Chat lewat fitur <a href="/tanya-ai">Tanya AI</a>.</p>
+        </article>
+      </section>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

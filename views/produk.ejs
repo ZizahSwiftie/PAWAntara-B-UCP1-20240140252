@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main>
+    <section class="page-head">
+      <p class="eyebrow">Etalase</p>
+      <h1>Semua Produk</h1>
+      <p class="hero-lede">Data ini diambil langsung dari server dan selalu mengikuti perubahan stok/harga terbaru.</p>
+    </section>
+
+    <section class="section">
+      <form class="filter-bar" action="/produk" method="GET" aria-label="Filter produk">
+        <div class="filter-field">
+          <label for="search">Cari nama produk</label>
+          <input type="search" id="search" name="search" placeholder="contoh: beras" value="<%= search %>">
+        </div>
+        <div class="filter-field">
+          <label for="kategori">Kategori</label>
+          <select id="kategori" name="kategori">
+            <option value="">Semua kategori</option>
+            <% categories.forEach(function(c) { %>
+              <option value="<%= c %>" <%= kategori === c ? 'selected' : '' %>><%= c %></option>
+            <% }); %>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Terapkan Filter</button>
+        <% if (kategori || search) { %>
+          <a href="/produk" class="btn btn-ghost">Reset</a>
+        <% } %>
+      </form>
+
+      <div id="productGrid" class="product-grid" data-source="server">
+        <% if (list.length === 0) { %>
+          <p class="empty-state">Tidak ada produk yang cocok dengan filter ini.</p>
+        <% } %>
+        <% list.forEach(function(p) { %>
+          <article class="product-card">
+            <div class="tag-notch"></div>
+            <span class="product-category"><%= p.category %></span>
+            <h3><%= p.name %></h3>
+            <p class="product-desc"><%= p.description %></p>
+            <div class="product-meta">
+              <span class="product-price">Rp<%= p.price.toLocaleString('id-ID') %></span>
+              <span class="product-stock">Stok: <%= p.stock %> <%= p.unit %></span>
+            </div>
+            <a href="/produk/<%= p.id %>" class="btn btn-outline btn-block">Lihat Detail</a>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
