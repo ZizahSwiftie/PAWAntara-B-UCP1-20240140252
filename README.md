@@ -1,7 +1,7 @@
 # Toko Sembako Ariesta — Website & REST API
 
-**Nama:** _(isi nama kamu)_
-**NIM:** _(isi NIM kamu)_
+**Nama:** _Nur Azizah Ulinnuha_
+**NIM:** _20240140252_
 **Mata Kuliah:** Pemrograman Aplikasi Web (PAW) — UCP 1
 
 ## Deskripsi Singkat
@@ -27,7 +27,7 @@ lewat Fetch API (async/await) tanpa reload halaman.
    cp .env.example .env
    ```
    Kalau `.env` tidak dibuat, aplikasi tetap jalan dengan default:
-   - `PORT=3000`
+   - `PORT=3001`
    - `ADMIN_USERNAME=admin`
    - `ADMIN_PASSWORD=admin123`
 3. Jalankan server (auto-restart pakai nodemon):
@@ -38,7 +38,7 @@ lewat Fetch API (async/await) tanpa reload halaman.
    ```bash
    npm start
    ```
-4. Buka browser ke `http://localhost:3000`.
+4. Buka browser ke `http://localhost:3001`.
 
 **Kredensial admin untuk pengecekan:** username `admin`, password `admin123`
 (bisa diganti lewat `.env`, lihat `ADMIN_USERNAME` / `ADMIN_PASSWORD`).
