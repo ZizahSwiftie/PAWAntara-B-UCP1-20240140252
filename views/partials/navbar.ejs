@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark">AR</span>
+      <span class="brand-text">Toko Sembako<br><strong>Ariesta</strong></span>
+    </a>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="/" class="<%= title === 'Beranda' ? 'active' : '' %>">Beranda</a>
+      <a href="/produk" class="<%= title === 'Produk' ? 'active' : '' %>">Produk</a>
+      <a href="/tanya-ai" class="<%= title === 'Tanya AI' ? 'active' : '' %>">Tanya AI</a>
+      <% if (user) { %>
+        <a href="/dashboard" class="<%= title === 'Dashboard' ? 'active' : '' %>">Dashboard</a>
+        <a href="#" id="navLogoutBtn" class="nav-cta">Logout</a>
+      <% } else { %>
+        <a href="/login" class="nav-cta <%= title === 'Login' ? 'active' : '' %>">Login Admin</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main>
+    <section class="hero">
+      <div class="hero-wrap">
+        <p class="eyebrow">Buka tiap hari · 07.00 – 20.00</p>
+        <h1>Belanja sembako <em>tanpa nunggu balasan chat</em>.</h1>
+        <p class="hero-lede">Ibu Aries pindahin catatan stok dan harga dari WhatsApp ke satu tempat. Cek produk, tanya lewat AI, dan pesanan tetap dilayani seperti biasa.</p>
+        <div class="hero-actions">
+          <a href="/produk" class="btn btn-primary">Lihat Produk</a>
+          <a href="/tanya-ai" class="btn btn-ghost">Tanya AI</a>
+        </div>
+      </div>
+      <div class="hero-ticket" aria-hidden="true">
+        <div class="ticket-row"><span>BERAS 5KG</span><span>65.000</span></div>
+        <div class="ticket-row"><span>MINYAK 2L</span><span>34.000</span></div>
+        <div class="ticket-row"><span>GULA 1KG</span><span>16.000</span></div>
+        <div class="ticket-row"><span>TELUR 1KG</span><span>28.000</span></div>
+        <div class="ticket-dashed"></div>
+        <div class="ticket-row ticket-total"><span>STOK REAL-TIME</span><span>✓</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Etalase</p>
+          <h2>Produk Terbaru</h2>
+        </div>
+        <a href="/produk" class="link-more">Lihat semua produk →</a>
+      </div>
+
+      <div class="product-grid">
+        <% preview.forEach(function(p) { %>
+          <article class="product-card">
+            <div class="tag-notch"></div>
+            <span class="product-category"><%= p.category %></span>
+            <h3><%= p.name %></h3>
+            <p class="product-desc"><%= p.description %></p>
+            <div class="product-meta">
+              <span class="product-price">Rp<%= p.price.toLocaleString('id-ID') %></span>
+              <span class="product-stock">Stok: <%= p.stock %> <%= p.unit %></span>
+            </div>
+            <a href="/produk/<%= p.id %>" class="btn btn-outline btn-block">Lihat Detail</a>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="band-item">
+        <h3>Kelola sendiri</h3>
+        <p>Ibu Aries dan kasir bisa update stok &amp; harga langsung dari dashboard, tanpa minta bantuan programmer.</p>
+      </div>
+      <div class="band-item">
+        <h3>Tanya AI 24 jam</h3>
+        <p>Pertanyaan umum soal jam buka, ongkir, dan pembayaran langsung dijawab lewat fitur Tanya AI.</p>
+      </div>
+      <div class="band-item">
+        <h3>Data selalu sinkron</h3>
+        <p>Halaman Produk publik mengambil data langsung dari server yang sama dengan dashboard admin.</p>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
