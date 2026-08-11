@@ -114,4 +114,69 @@ router.delete("/products/:id", requireLoginApi, (req, res) => {
   res.json({ status: "success", message: "Produk dihapus" });
 });
 
+/* ---------------------------- CHAT (AI dummy) ---------------------------- */
+
+// POST /api/chat - logika balasan dummy 100% buatan sendiri di backend,
+// TIDAK memanggil API AI eksternal apa pun.
+router.post("/chat", (req, res) => {
+  const { message } = req.body;
+
+  if (!message || !message.trim()) {
+    return res.status(400).json({
+      status: "error",
+      message: "Pertanyaan tidak boleh kosong",
+    });
+  }
+
+  const reply = generateDummyReply(message);
+  res.json({ status: "success", data: { reply } });
+});
+
+function generateDummyReply(rawMessage) {
+  const text = rawMessage.toLowerCase();
+
+  const rules = [
+    {
+      keywords: ["jam buka", "buka jam", "tutup jam", "operasional"],
+      reply: "Toko kami buka setiap hari jam 07.00 - 20.00 WIB, tidak libur di hari Minggu ya!",
+    },
+    {
+      keywords: ["ongkir", "antar", "kirim", "delivery"],
+      reply: "Bisa diantar untuk area sekitar toko dengan ongkir mulai Rp5.000, tergantung jarak. Ongkir gratis untuk belanja di atas Rp100.000.",
+    },
+    {
+      keywords: ["bayar", "pembayaran", "transfer", "cod", "qris"],
+      reply: "Pembayaran bisa lewat tunai (COD), transfer bank, atau QRIS langsung ke toko.",
+    },
+    {
+      keywords: ["stok", "ready", "tersedia", "ada ga", "ada gak", "ada nggak"],
+      reply: "Untuk cek stok terbaru, silakan lihat halaman Produk kami — stok dan harga selalu ter-update real-time.",
+    },
+    {
+      keywords: ["harga", "berapa"],
+      reply: "Untuk harga terbaru tiap produk, silakan cek halaman Produk ya, harga bisa berubah sewaktu-waktu mengikuti pasar.",
+    },
+    {
+      keywords: ["halo", "hai", "pagi", "siang", "malam"],
+      reply: "Halo, selamat datang di Toko Sembako Ariesta! Ada yang bisa kami bantu seputar produk, stok, atau pengiriman?",
+    },
+    {
+      keywords: ["terima kasih", "makasih", "thanks"],
+      reply: "Sama-sama! Kalau ada pertanyaan lain seputar toko kami, tanya saja ya 😊",
+    },
+  ];
+
+  for (const rule of rules) {
+    if (rule.keywords.some((k) => text.includes(k))) {
+      return rule.reply;
+    }
+  }
+
+  const fallbacks = [
+    "Maaf, kami belum bisa memahami pertanyaan itu. Coba tanyakan soal jam buka, stok, ongkir, atau cara pembayaran ya.",
+    "Pertanyaan kamu menarik, tapi asisten kami masih terbatas untuk saat ini. Silakan hubungi kasir kami langsung untuk info lebih detail.",
+  ];
+  return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+}
+
 module.exports = router;
