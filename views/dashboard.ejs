@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main>
+    <section class="page-head">
+      <p class="eyebrow">Masuk sebagai <%= user.username %></p>
+      <h1>Dashboard Produk</h1>
+      <p class="hero-lede">Tambah, ubah, atau hapus produk. Perubahan langsung tampil di halaman Produk publik.</p>
+    </section>
+
+    <section class="section dashboard-grid">
+      <div class="dashboard-form-card">
+        <h2 id="formTitle">Tambah Produk</h2>
+        <form id="productForm" class="stack-form" novalidate>
+          <input type="hidden" id="productId" value="">
+          <div class="form-field">
+            <label for="name">Nama Produk</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-field">
+            <label for="category">Kategori</label>
+            <input type="text" id="category" name="category" placeholder="sembako, segar, bumbu, dst" required>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="price">Harga (Rp)</label>
+              <input type="number" id="price" name="price" min="0" required>
+            </div>
+            <div class="form-field">
+              <label for="stock">Stok</label>
+              <input type="number" id="stock" name="stock" min="0" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="unit">Satuan</label>
+            <input type="text" id="unit" name="unit" placeholder="kg, botol, dus, pcs">
+          </div>
+          <div class="form-field">
+            <label for="description">Deskripsi</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+          </div>
+          <p id="formError" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Simpan Produk</button>
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>Batal Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="dashboard-table-card">
+        <h2>Daftar Produk (<span id="productCount">0</span>)</h2>
+        <div class="table-scroll">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody">
+              <!-- diisi lewat Fetch API -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

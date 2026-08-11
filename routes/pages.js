@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const products = require("../data/products");
+const { requireLoginPage } = require("../middleware/auth");
 
 // Beranda
 router.get("/", (req, res) => {
@@ -8,7 +9,7 @@ router.get("/", (req, res) => {
   res.render("index", {
     title: "Beranda",
     preview,
-    user: null,
+    user: req.session.user || null,
   });
 });
 
@@ -22,7 +23,7 @@ router.get("/produk", (req, res) => {
     kategori: kategori || "",
     search: search || "",
     categories: products.getCategories(),
-    user: null,
+    user: req.session.user || null,
   });
 });
 
@@ -32,15 +33,31 @@ router.get("/produk/:id", (req, res) => {
   res.render("produk-detail", {
     title: product ? product.name : "Produk tidak ditemukan",
     product,
-    user: null,
+    user: req.session.user || null,
   });
 });
 
-// Tanya AI (tampilan chat, logic balasan menyusul di Sprint 2)
+// Tanya AI
 router.get("/tanya-ai", (req, res) => {
   res.render("tanya-ai", {
     title: "Tanya AI",
-    user: null,
+    user: req.session.user || null,
+  });
+});
+
+// Halaman login
+router.get("/login", (req, res) => {
+  if (req.session && req.session.user) {
+    return res.redirect("/dashboard");
+  }
+  res.render("login", { title: "Login", error: null, user: null });
+});
+
+// Dashboard admin (dilindungi middleware auth)
+router.get("/dashboard", requireLoginPage, (req, res) => {
+  res.render("dashboard", {
+    title: "Dashboard",
+    user: req.session.user,
   });
 });
 
