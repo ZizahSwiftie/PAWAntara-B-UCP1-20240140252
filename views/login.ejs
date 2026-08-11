@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main>
+    <section class="section auth-section">
+      <div class="auth-card">
+        <p class="eyebrow">Khusus Admin / Kasir</p>
+        <h1>Login Dashboard</h1>
+        <p class="hero-lede">Login diperlukan supaya stok dan harga hanya bisa diubah oleh Ibu Aries dan kasirnya.</p>
+
+        <form id="loginForm" class="stack-form" novalidate>
+          <div class="form-field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username" required>
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+          </div>
+          <p id="loginError" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/login.js"></script>
+</body>
+</html>

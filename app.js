@@ -1,5 +1,7 @@
+require("dotenv").config();
 const express = require("express");
 const path = require("path");
+const session = require("express-session");
 
 const requestLogger = require("./middleware/logger");
 const pageRoutes = require("./routes/pages");
@@ -19,6 +21,18 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Session (dipakai untuk login admin/kasir)
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "rahasia-toko-ariesta",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 2, // 2 jam
+    },
+  })
+);
+
 // Middleware custom: logger request
 app.use(requestLogger);
 
@@ -28,7 +42,7 @@ app.use("/api", apiRoutes);
 
 // 404 handler untuk halaman yang tidak ditemukan
 app.use((req, res) => {
-  res.status(404).render("404", { title: "Halaman tidak ditemukan", user: null });
+  res.status(404).render("404", { title: "Halaman tidak ditemukan", user: req.session.user || null });
 });
 
 app.listen(PORT, () => {
